@@ -277,6 +277,7 @@ const apply=()=>{world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
 const zoomAt=(ns,cx,cy)=>{ns=Math.min(MAX,Math.max(MIN,ns));tx=cx-(cx-tx)*ns/s;ty=cy-(cy-ty)*ns/s;s=ns;apply();};
 const bounds=()=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;world.querySelectorAll(".it").forEach(e=>{const l=e.offsetLeft,t=e.offsetTop;a=Math.min(a,l);b=Math.min(b,t);c=Math.max(c,l+e.offsetWidth);d=Math.max(d,t+e.offsetHeight);});return[a,b,c,d];};
 const fit=(anim)=>{const [a,b,c,d]=bounds(),W=innerWidth,H=innerHeight,top=document.querySelector(".ttl").getBoundingClientRect().bottom,pad=W<760?16:56;
+  if(window!==window.parent){const P=48,es=Math.min(MAX,Math.max(MIN,(W-P*2)/(c-a)));go(es,P-a*es,(window.__PT||P)-b*es,anim);return;}
   const ns=Math.min(MAX,Math.max(MIN,Math.min((W-pad*2)/(c-a),(H-top-pad-60)/(d-b))));
   go(ns,(W-(c-a)*ns)/2-a*ns,top+(H-top-60-(d-b)*ns)/2-b*ns,anim);};
 let raf=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
